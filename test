@@ -1,26 +1,24 @@
-Before proceeding to tasks, correct the technical plan so it conforms to the clarified spec.md.
+Review checklists/readiness.md against the current Feature 001 artifacts:
 
-Do not apply planning defaults that contradict decisions already captured during /speckit.clarify.
+- spec.md
+- plan.md
+- research.md
+- data-model.md
+- contracts/import-api.md
+- constitution.md
 
-Corrections:
+For every CHK001-CHK070 item:
 
-1. Duplicate row IDs:
-Do not accept only the first occurrence.
-Preserve all otherwise-valid rows with duplicate Excel "#" values and record a warning for each duplicate condition.
-The Excel row number is source/display metadata, not the application's unique persistent identity.
+1. Mark [x] only when the current artifacts explicitly satisfy the check.
+2. Leave [ ] when the requirement/design is missing, ambiguous, contradictory,
+   or only implied.
+3. For every unchecked item, add a short finding identifying:
+   - which artifact is incomplete or contradictory,
+   - what decision/information is missing,
+   - whether it must be fixed before /speckit.tasks or can safely be deferred.
+4. Do not invent missing business rules or silently update artifacts.
+5. Pay particular attention to decisions already made through /speckit.clarify
+   and ensure plan/research/data-model/contracts do not contradict spec.md.
 
-2. Import history retention:
-Do not retain only the last 100 records.
-For V1, retain all import-run metadata/diagnostic records with no automatic purge.
-This applies only to import audit/history, not historical rollout snapshots or trend data.
-
-3. Missing required sheet:
-If any required initiative sheet is missing, record the blocking validation error, continue validating the remaining sheets/workbooks so all diagnostics are collected, and fail the complete batch at activation.
-Partial activation is not allowed.
-
-4. Invalid dates:
-Keep the existing decision: invalid optional dates become null with a non-fatal warning and the row is retained.
-
-Update plan.md and research.md where necessary.
-Use spec.md and constitution.md as the source of truth.
-Do not generate tasks yet.
+This is an author pre-tasks readiness review.
+Do not generate tasks or implementation code.
