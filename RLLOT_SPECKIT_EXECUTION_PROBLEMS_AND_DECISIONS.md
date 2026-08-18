@@ -9,6 +9,12 @@
 
 # 1. Why this document exists
 
+
+
+
+
+
+
 This document records the actual execution journey rather than presenting only the final clean artifacts.
 
 It captures:
